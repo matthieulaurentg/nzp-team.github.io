@@ -33,8 +33,7 @@ jobs:
           unzip -q nzportable-web.zip -d site
           test -s site/index.html
           test -s site/content/manifest.json
-          test -s site/content/nzp/progs.dat
-          cp -R .well-known CNAME site/
+          test -s site/content/nzp/progs.dat 
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
