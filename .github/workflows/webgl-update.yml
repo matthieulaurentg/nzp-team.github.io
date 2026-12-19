@@ -25,7 +25,6 @@ jobs:
           sparse-checkout: |
             .well-known
             _config.yml
-            CNAME
           sparse-checkout-cone-mode: false
       - name: Prepare nightly
         run: |
