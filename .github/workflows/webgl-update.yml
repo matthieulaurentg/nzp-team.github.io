@@ -29,11 +29,18 @@ jobs:
       - name: Prepare nightly
         run: |
           curl -fL --retry 3 -o nzportable-web.zip \
-            https://github.com/nzp-team/nzportable/releases/download/nightly/nzportable-web.zip
+            https://matthieulaurentg.github.io/nzp-team.github.io/
           unzip -q nzportable-web.zip -d site
           test -s site/index.html
           test -s site/content/manifest.json
-          test -s site/content/nzp/progs.dat 
+          test -s site/content/nzp/progs.dat
+          cat << 'EOF' > site/content/nzp/autoexec.cfg
+          sv_public 1
+          maxplayers 4
+          bind F5 "map ndu"
+          bind F6 "toggleconsole"
+          echo "=== PRESS F5 TO INSTANT-HOST NACHT | PRESS F6 FOR CONSOLE ==="
+          EOF
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
